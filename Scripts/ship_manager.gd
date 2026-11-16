@@ -53,6 +53,8 @@ var max_accel := 0.1
 var engine_power := 0.0# 0 - 100
 var velocity := Vector2(0,0)#Speed and direction
 
+var lidar_visibility := 50.0
+
 # === SIDEBAR VARS ===
 @onready var sidebar_engine := $SVC/SV/HUDCamera/Sidebar/EngineStats
 @onready var elec_reserve_text := $SVC/SV/HUDCamera/Sidebar/Elec
@@ -157,6 +159,7 @@ func _process(delta: float):
         self.sub_position = new_sub_pos
     
     #Update ship visibility
+    self.lidar_visibility = calculate_lidar_visibility()
     
     #Update camera
     self.camera_node.set_position(self.sub_position+Global.camera_map_offset)
@@ -225,16 +228,24 @@ func set_speed(s: float) -> void:
 func set_engine_power(a: float) -> void:
     self.engine_power = self.max_accel*a/100
 func update_vel() -> void:
-    self.velocity = Global.calc_desectic_vel(self.heading, self.speed)
-    
-func calcualte_visibility() -> float:
+    self.velocity = Global.calc_desectic_vel(self.heading, self.speed)    
+
+#TODO
+#100 -> Full visible
+#000 -> Full invisible
+func calculate_lidar_visibility() -> float:
+    var temp_depth = self.depth
+    if(temp_depth <= 5):
+        return 100.0
+    elif(temp_depth <= 20):
+        return 60.0
+    elif (temp_depth <= 60):
+        return 40.0 
+    elif (temp_depth <= 100):
+        return 20.0
     return 0.0
-func calculate_lidar() -> float:
-    return 0.0
     
     
-func check_surface() -> bool:
-    return(self.depth <= 5)
 func emergency_speed() -> void:
     if(self.engine_power==0):
         self.engine_power=self.max_accel
@@ -260,8 +271,6 @@ func get_engine_info() -> Array:
 #func get_viewport_object() -> Viewport:
 #    return(self.global_view)
     
-    
-#TODO
 func update_sidebar() -> void:
     #Update engine stats
     #POS, SPEED, ENGINE %, HEADING, DEPTH
@@ -271,6 +280,7 @@ func update_sidebar() -> void:
     var tmp = self.get_engine_info()
     for i in tmp:
         output += "%.2f \n" % [i]
+    output += "%.2f \n" % self.lidar_visibility
     self.sidebar_engine.set_text(output)
     #Update system stats
 
