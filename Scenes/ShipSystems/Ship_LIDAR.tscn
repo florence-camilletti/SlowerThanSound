@@ -31,19 +31,21 @@ z_index = 1
 position = Vector2(950, 540)
 texture = ExtResource("6_cyt3n")
 
-[node name="AutoLight" type="Node2D" parent="TopMask" index="1"]
+[node name="Auto" type="Node2D" parent="TopMask" index="1"]
+
+[node name="AutoLight" type="Node2D" parent="TopMask/Auto" index="0"]
 position = Vector2(128, 208)
 
-[node name="AutoLightR" type="Sprite2D" parent="TopMask/AutoLight" index="0"]
+[node name="AutoLightR" type="Sprite2D" parent="TopMask/Auto/AutoLight" index="0"]
 position = Vector2(1268, -121)
 texture = ExtResource("5_3s6dt")
 
-[node name="AutoLightG" type="Sprite2D" parent="TopMask/AutoLight" index="1"]
+[node name="AutoLightG" type="Sprite2D" parent="TopMask/Auto/AutoLight" index="1"]
 visible = false
 position = Vector2(1268, -121)
 texture = ExtResource("5_m1kkf")
 
-[node name="AutoBox" type="RichTextLabel" parent="TopMask" index="2"]
+[node name="AutoBox" type="RichTextLabel" parent="TopMask/Auto" index="1"]
 offset_left = 1423.0
 offset_top = 73.0
 offset_right = 1502.0
@@ -51,17 +53,19 @@ offset_bottom = 100.0
 text = "===="
 scroll_active = false
 
-[node name="AutoInput" type="LineEdit" parent="TopMask" index="3"]
+[node name="AutoInput" type="LineEdit" parent="TopMask/Auto" index="2"]
 offset_left = 1536.0
 offset_top = 28.0
 offset_right = 1629.0
 offset_bottom = 64.0
 
-[node name="EnemyLight" type="Node2D" parent="TopMask" index="4"]
+[node name="Enemy" type="Node2D" parent="TopMask" index="2"]
 
-[node name="Sprite2D" type="Sprite2D" parent="TopMask/EnemyLight" index="0"]
+[node name="EnemyLight" type="Node2D" parent="TopMask/Enemy" index="0"]
 
-[node name="Sprite2D2" type="Sprite2D" parent="TopMask/EnemyLight" index="1"]
+[node name="Sprite2D" type="Sprite2D" parent="TopMask/Enemy/EnemyLight" index="0"]
+
+[node name="Sprite2D2" type="Sprite2D" parent="TopMask/Enemy/EnemyLight" index="1"]
 
 [node name="ElecLubeHeat" parent="." index="4"]
 offset_top = 962.0
@@ -74,5 +78,5 @@ stream = ExtResource("8_6pme1")
 top_level = true
 
 [connection signal="timeout" from="SweepTimer" to="." method="_on_timer_timeout"]
-[connection signal="text_changed" from="TopMask/AutoInput" to="." method="_on_auto_input_text_changed"]
-[connection signal="text_submitted" from="TopMask/AutoInput" to="." method="_on_auto_input_text_submitted"]
+[connection signal="text_changed" from="TopMask/Auto/AutoInput" to="." method="_on_auto_input_text_changed"]
+[connection signal="text_submitted" from="TopMask/Auto/AutoInput" to="." method="_on_auto_input_text_submitted"]

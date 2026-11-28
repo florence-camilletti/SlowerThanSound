@@ -5,9 +5,9 @@ extends ShipSystemBase
 var active_flag := true
 
 # === Input Vars ===
-@onready var inputBox := $TopMask/AutoInput
-@onready var autoLightG := $TopMask/AutoLight/AutoLightG
-@onready var autoBox := $TopMask/AutoBox
+@onready var inputBox := $TopMask/Auto/AutoInput
+@onready var autoLightG := $TopMask/Auto/AutoLight/AutoLightG
+@onready var autoBox := $TopMask/Auto/AutoBox
 @onready var timer := $SweepTimer
 var autoFlag := false
 var autoRate: float

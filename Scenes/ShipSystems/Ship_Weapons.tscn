@@ -21,83 +21,7 @@ script = ExtResource("2_cbrcw")
 [node name="Background" parent="." index="0"]
 texture = ExtResource("3_0slap")
 
-[node name="TorpLight" type="Sprite2D" parent="." index="1"]
-visible = false
-position = Vector2(1402, 643)
-texture = ExtResource("4_0jjd3")
-
-[node name="TypeLights" type="Node2D" parent="." index="2"]
-position = Vector2(1402, 643)
-
-[node name="DumbLight" type="Sprite2D" parent="TypeLights" index="0"]
-visible = false
-position = Vector2(71, 22)
-texture = ExtResource("4_0jjd3")
-
-[node name="HomingLight" type="Sprite2D" parent="TypeLights" index="1"]
-visible = false
-position = Vector2(317, 24)
-texture = ExtResource("4_0jjd3")
-
-[node name="LoiterLight" type="Sprite2D" parent="TypeLights" index="2"]
-visible = false
-position = Vector2(74, 135)
-texture = ExtResource("4_0jjd3")
-
-[node name="WireLight" type="Sprite2D" parent="TypeLights" index="3"]
-visible = false
-position = Vector2(319, 138)
-texture = ExtResource("4_0jjd3")
-
-[node name="TorpInput" type="LineEdit" parent="." index="3"]
-offset_left = 1955.0
-offset_top = 613.0
-offset_right = 2023.56
-offset_bottom = 644.0
-
-[node name="TorpNumbers" type="Node2D" parent="." index="4"]
-
-[node name="DumbNumber" type="RichTextLabel" parent="TorpNumbers" index="0"]
-offset_left = 1495.0
-offset_top = 644.0
-offset_right = 1556.0
-offset_bottom = 688.0
-text = "1"
-
-[node name="HomingNumber" type="RichTextLabel" parent="TorpNumbers" index="1"]
-offset_left = 1740.0
-offset_top = 643.0
-offset_right = 1801.0
-offset_bottom = 687.0
-text = "2"
-
-[node name="LoiterNumber" type="RichTextLabel" parent="TorpNumbers" index="2"]
-offset_left = 1495.0
-offset_top = 755.0
-offset_right = 1556.0
-offset_bottom = 799.0
-text = "3"
-
-[node name="WireNumber" type="RichTextLabel" parent="TorpNumbers" index="3"]
-offset_left = 1740.0
-offset_top = 756.0
-offset_right = 1801.0
-offset_bottom = 800.0
-text = "4"
-
-[node name="TubeLight" type="Sprite2D" parent="." index="5"]
-visible = false
-position = Vector2(1402, 500)
-texture = ExtResource("4_0jjd3")
-
-[node name="TubeInput" type="LineEdit" parent="." index="6"]
-offset_left = 1955.0
-offset_top = 646.0
-offset_right = 2205.0
-offset_bottom = 677.0
-text = "why are you looking over here?"
-
-[node name="TubeTargetNames" type="Node2D" parent="." index="7"]
+[node name="TubeTargetNames" type="Node2D" parent="." index="1"]
 
 [node name="Tube1" type="RichTextLabel" parent="TubeTargetNames" index="0"]
 offset_left = 1381.0
@@ -126,6 +50,82 @@ offset_top = 415.0
 offset_right = 1886.0
 offset_bottom = 455.0
 text = "======"
+
+[node name="TubeLight" type="Sprite2D" parent="." index="2"]
+visible = false
+position = Vector2(1402, 500)
+texture = ExtResource("4_0jjd3")
+
+[node name="TubeInput" type="LineEdit" parent="." index="3"]
+offset_left = 1910.0
+offset_top = 548.0
+offset_right = 2160.0
+offset_bottom = 579.0
+text = "why are you looking over here?"
+
+[node name="TorpLight" type="Sprite2D" parent="." index="4"]
+visible = false
+position = Vector2(1402, 643)
+texture = ExtResource("4_0jjd3")
+
+[node name="TypeLights" type="Node2D" parent="." index="5"]
+position = Vector2(1402, 643)
+
+[node name="DumbLight" type="Sprite2D" parent="TypeLights" index="0"]
+visible = false
+position = Vector2(71, 22)
+texture = ExtResource("4_0jjd3")
+
+[node name="HomingLight" type="Sprite2D" parent="TypeLights" index="1"]
+visible = false
+position = Vector2(317, 24)
+texture = ExtResource("4_0jjd3")
+
+[node name="LoiterLight" type="Sprite2D" parent="TypeLights" index="2"]
+visible = false
+position = Vector2(74, 135)
+texture = ExtResource("4_0jjd3")
+
+[node name="WireLight" type="Sprite2D" parent="TypeLights" index="3"]
+visible = false
+position = Vector2(319, 138)
+texture = ExtResource("4_0jjd3")
+
+[node name="TorpInput" type="LineEdit" parent="." index="6"]
+offset_left = 1910.0
+offset_top = 646.0
+offset_right = 1978.56
+offset_bottom = 677.0
+
+[node name="TorpNumbers" type="Node2D" parent="." index="7"]
+
+[node name="DumbNumber" type="RichTextLabel" parent="TorpNumbers" index="0"]
+offset_left = 1495.0
+offset_top = 644.0
+offset_right = 1556.0
+offset_bottom = 688.0
+text = "1"
+
+[node name="HomingNumber" type="RichTextLabel" parent="TorpNumbers" index="1"]
+offset_left = 1740.0
+offset_top = 643.0
+offset_right = 1801.0
+offset_bottom = 687.0
+text = "2"
+
+[node name="LoiterNumber" type="RichTextLabel" parent="TorpNumbers" index="2"]
+offset_left = 1495.0
+offset_top = 755.0
+offset_right = 1556.0
+offset_bottom = 799.0
+text = "3"
+
+[node name="WireNumber" type="RichTextLabel" parent="TorpNumbers" index="3"]
+offset_left = 1740.0
+offset_top = 756.0
+offset_right = 1801.0
+offset_bottom = 800.0
+text = "4"
 
 [node name="TubeLoadTimers" type="Node2D" parent="." index="8"]
 position = Vector2(1708, 891)
@@ -229,8 +229,8 @@ stream = ExtResource("8_k65bi")
 [node name="Tube_Hatch_O" type="AudioStreamPlayer" parent="." index="18"]
 stream = ExtResource("8_k65bi")
 
-[connection signal="text_changed" from="TorpInput" to="." method="_on_torp_input_text_changed"]
 [connection signal="text_changed" from="TubeInput" to="." method="_on_tube_input_text_changed"]
+[connection signal="text_changed" from="TorpInput" to="." method="_on_torp_input_text_changed"]
 [connection signal="timeout" from="TubeLoadTimers/Tube1" to="." method="load_tube" binds= [0]]
 [connection signal="timeout" from="TubeLoadTimers/Tube2" to="." method="load_tube" binds= [1]]
 [connection signal="timeout" from="TubeLoadTimers/Tube3" to="." method="load_tube" binds= [2]]
