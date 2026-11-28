@@ -53,6 +53,8 @@ var max_accel := 0.1
 var engine_power := 0.0# 0 - 100
 var velocity := Vector2(0,0)#Speed and direction
 
+var lidar_visibility := 50.0
+
 # === SIDEBAR VARS ===
 @onready var sidebar_engine := $SVC/SV/HUDCamera/Sidebar/EngineStats
 @onready var elec_reserve_text := $SVC/SV/HUDCamera/Sidebar/Elec
@@ -117,7 +119,7 @@ func _process(delta: float):
             self.load_curr_val = 0
         self.load_screen.self_modulate.a = 1.0-(self.load_max_val-self.load_curr_val)
             
-    #Update rotation
+    #Update ship rotation
     if(self.turning_flag):
         self.turn_speed += self.turn_speed_gain*self.turn_direction*delta * self.engine_child.get_total_status()
         self.turn_speed = clamp(self.turn_speed, -self.max_turn_speed, self.max_turn_speed)#Update turning velocity
@@ -134,7 +136,7 @@ func _process(delta: float):
         
         self.LIDAR_child.update_sub_rotation(self.heading)
     
-    #Update depth
+    #Update ship depth
     if(self.diving_flag):
         self.dive_speed += self.dive_speed_gain*self.dive_direction*delta * self.engine_child.get_total_status()
         self.dive_speed = clamp(self.dive_speed, -self.max_dive_speed, self.dive_speed)#Update diving speed
@@ -150,11 +152,14 @@ func _process(delta: float):
     self.speed = self.speed + (((self.engine_power*self.engine_child.get_total_status()) - (self.speed*Global.friction_coef)) * delta)
     update_vel()
     
-    #Update velocity after check
+    #Update ship position after check
     var new_sub_pos = self.sub_position+self.velocity
     if(not self.map_manager.check_collision(new_sub_pos)):
         #self.sub_position+=self.velocity
         self.sub_position = new_sub_pos
+    
+    #Update ship visibility
+    self.lidar_visibility = calculate_lidar_visibility()
     
     #Update camera
     self.camera_node.set_position(self.sub_position+Global.camera_map_offset)
@@ -223,10 +228,24 @@ func set_speed(s: float) -> void:
 func set_engine_power(a: float) -> void:
     self.engine_power = self.max_accel*a/100
 func update_vel() -> void:
-    self.velocity = Global.calc_desectic_vel(self.heading, self.speed)
+    self.velocity = Global.calc_desectic_vel(self.heading, self.speed)    
+
+#TODO
+#100 -> Full visible
+#000 -> Full invisible
+func calculate_lidar_visibility() -> float:
+    var temp_depth = self.depth
+    if(temp_depth <= 5):
+        return 100.0
+    elif(temp_depth <= 20):
+        return 60.0
+    elif (temp_depth <= 60):
+        return 40.0 
+    elif (temp_depth <= 100):
+        return 20.0
+    return 0.0
     
-func check_surface() -> bool:
-    return(self.depth <= 5)
+    
 func emergency_speed() -> void:
     if(self.engine_power==0):
         self.engine_power=self.max_accel
@@ -252,8 +271,6 @@ func get_engine_info() -> Array:
 #func get_viewport_object() -> Viewport:
 #    return(self.global_view)
     
-    
-#TODO
 func update_sidebar() -> void:
     #Update engine stats
     #POS, SPEED, ENGINE %, HEADING, DEPTH
@@ -263,6 +280,7 @@ func update_sidebar() -> void:
     var tmp = self.get_engine_info()
     for i in tmp:
         output += "%.2f \n" % [i]
+    output += "%.2f \n" % self.lidar_visibility
     self.sidebar_engine.set_text(output)
     #Update system stats
 
