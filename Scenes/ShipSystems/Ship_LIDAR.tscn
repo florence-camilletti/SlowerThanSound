@@ -57,6 +57,12 @@ offset_top = 28.0
 offset_right = 1629.0
 offset_bottom = 64.0
 
+[node name="EnemyLight" type="Node2D" parent="TopMask" index="4"]
+
+[node name="Sprite2D" type="Sprite2D" parent="TopMask/EnemyLight" index="0"]
+
+[node name="Sprite2D2" type="Sprite2D" parent="TopMask/EnemyLight" index="1"]
+
 [node name="ElecLubeHeat" parent="." index="4"]
 offset_top = 962.0
 offset_bottom = 1018.0

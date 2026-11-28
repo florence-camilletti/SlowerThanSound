@@ -87,7 +87,7 @@ text = "4"
 
 [node name="TubeLight" type="Sprite2D" parent="." index="5"]
 visible = false
-position = Vector2(1462, 500)
+position = Vector2(1402, 500)
 texture = ExtResource("4_0jjd3")
 
 [node name="TubeInput" type="LineEdit" parent="." index="6"]
