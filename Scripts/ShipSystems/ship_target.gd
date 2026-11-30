@@ -8,7 +8,7 @@ signal check_ID
 @onready var selectedEntity = $TargetedEntity
 @onready var selectedLight = $TargetLight/TargetLightG
 var selected_entity_ID := "-1"
-var selected_flag   := false
+var selected_flag := false
 var wait_flag : bool
 
 func _init() -> void:

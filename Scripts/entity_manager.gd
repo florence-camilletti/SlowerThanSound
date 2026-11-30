@@ -92,7 +92,7 @@ func on_check_pos(ent: EntityBase, pos: Vector2) -> void:
     
 func on_LIDAR_request() -> void:
     pass
-    #TODO
+    #TODO Get list & pos of entities to show off, use LIDAR stuff here
     
 func _make_new_still_enemy() -> void:
     var tmp_pos = Vector2(rng.randi_range(-60,60),rng.randi_range(-60,60))

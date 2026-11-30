@@ -2,16 +2,20 @@ extends ShipSystemBase
 
 # === Map Vars ===
 @onready var player_sprite := $PlayerSprite
-var active_flag := true
 
 # === Input Vars ===
-@onready var inputBox := $TopMask/Auto/AutoInput
-@onready var autoLightG := $TopMask/Auto/AutoLight/AutoLightG
-@onready var autoBox := $TopMask/Auto/AutoBox
-@onready var timer := $SweepTimer
-var autoFlag := false
-var autoRate: float
-signal signal_update
+@onready var sweepInputBox := $TopMask/Sweep/SweepInput
+@onready var sweepLightG := $TopMask/Sweep/SweepLight/SweepLightG
+@onready var sweepBox := $TopMask/Sweep/SweepBox
+@onready var sweeptimer := $SweepTimer
+var sweepFlag := false
+var sweepRate: float
+signal signal_text_update
+
+@onready var enemyInputBox := $TopMask/Enemy/EnemyInput 
+@onready var enemyLightG := $TopMask/Enemy/EnemyLight/EnemyLightG
+@onready var enemyBox := $TopMask/Enemy/EnemyBox
+var enemySelectFlag := false
 
 # === Entity Vars ===
 signal entity_request
@@ -35,12 +39,17 @@ func _input(event: InputEvent) -> void:
     if(in_focus):
         if(self.command_focus_open):
             if(event.is_action_pressed("Action_U")):
-                #Set auto-update rate
-                self.inputBox.clear()
-                self.inputBox.grab_focus()
+                #Set sweep rate
+                self.sweepInputBox.grab_focus()
+                self.global_viewport.set_input_as_handled()
                 self.request_command_focus.emit()
-            if(event.is_action_pressed("Action_F")):
-                self.active_flag = not self.active_flag
+                self.sweepInputBox.clear()
+            if(event.is_action_pressed("Action_I")):
+                #Set enemy select
+                self.enemyInputBox.grab_focus()
+                self.global_viewport.set_input_as_handled()
+                self.request_command_focus.emit()
+                self.enemyInputBox.clear()
 
 #Update the rotation of the player sprite    
 func update_sub_rotation(deg) -> void:
@@ -64,28 +73,36 @@ func _on_timer_timeout() -> void:
     entity_request.emit()
     ping_noise.play()
 
-#Check the auto-LIDAR timer box
-func _on_auto_input_text_changed(_new_text: String) -> void:
+#Check the sweep timer box
+func _on_sweep_input_text_changed(_new_text: String) -> void:
     #Check for only nums
-    if(not self.inputBox.text.is_empty() and not self.inputBox.text.is_valid_float()):
-        self.inputBox.clear()
+    if(not self.sweepInputBox.text.is_empty() and not self.sweepInputBox.text.is_valid_float()):
+        self.sweepInputBox.clear()
 
-#When auto-LIDAR timer box is submitted
-func _on_auto_input_text_submitted(new_text: String) -> void:
+#When sweep timer box is submitted
+func _on_sweep_input_text_submitted(new_text: String) -> void:
     if(len(new_text)>0):
-        self.autoRate = float(new_text)
-        self.autoFlag = (autoRate!=0)
-        self.autoLightG.set_visible(self.autoFlag)
-        if(self.autoFlag):
+        self.sweepRate = float(new_text)
+        self.sweepFlag = (sweepRate!=0)
+        self.sweepLightG.set_visible(self.sweepFlag)
+        if(self.sweepFlag):
             #Start timer
-            self.timer.start(self.autoRate)
-            self.autoBox.set_text(str(self.autoRate))
-            self.signal_update.emit(true)
+            self.sweeptimer.start(self.sweepRate)
+            self.sweepBox.set_text(str(self.sweepRate))
+            self.signal_text_update.emit(true)
         else:
             #Stop timer
-            self.timer.stop()
-            self.autoBox.set_text("====")
-            self.signal_update.emit(false)
+            self.sweeptimer.stop()
+            self.sweepBox.set_text("====")
+            self.signal_text_update.emit(false)
                 
-    self.inputBox.clear()
-    self.inputBox.release_focus()
+    self.sweepInputBox.clear()
+    self.sweepInputBox.release_focus()
+
+
+func _on_enemy_input_text_submitted(new_text: String) -> void:
+    if(len(new_text)>0):
+        print(new_text)
+        try_new_selection
+    self.enemyInputBox.clear()
+    self.enemyInputBox.release_focus()

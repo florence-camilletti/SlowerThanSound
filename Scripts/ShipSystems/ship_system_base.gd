@@ -14,7 +14,7 @@ var sibling_flag := false
 signal request_command_focus
 @warning_ignore("unused_signal")
 signal return_command_focus
-var command_focus_open: bool
+var command_focus_open := true
 
 # === SIBLING VARS ===
 var menu_system: ShipSystemBase

@@ -211,7 +211,6 @@ text = "FLOOD"
 
 [node name="Ambiance" type="AudioStreamPlayer" parent="SVC/SV"]
 stream = SubResource("AudioStreamWAV_a01pk")
-autoplay = true
 
 [node name="ScreenSwap" type="AudioStreamPlayer" parent="SVC/SV"]
 stream = SubResource("AudioStreamMP3_jnuaf")

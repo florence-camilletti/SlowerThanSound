@@ -73,7 +73,7 @@ var lidar_visibility := 50.0
 
 func _ready() -> void:
     #Connecting signals
-    self.LIDAR_child.signal_update.connect(on_signal_update)
+    self.LIDAR_child.signal_text_update.connect(on_signal_text_update)
     
     self.weap_child.tube_locked.connect(on_tube_lock)
     self.weap_child.tube_loaded.connect(on_tube_load)
@@ -285,7 +285,7 @@ func update_sidebar() -> void:
     #Update system stats
 
 #Signaled by LIDAR when lidar timing is changed
-func on_signal_update(s: bool) -> void:
+func on_signal_text_update(s: bool) -> void:
     self.signal_text.set_visible(s)
 
 #When new entity is selected
